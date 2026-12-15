@@ -1,2 +1,26 @@
-pcaps/
+# macOS system files
 .DS_Store
+
+# Network packet captures
+pcaps/
+*.pcap
+*.pcapng
+*.cap
+
+# Log files
+*.log
+
+# Sensitive configuration and credentials
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Python-generated files
+__pycache__/
+*.pyc
+.venv/
+venv/
+
