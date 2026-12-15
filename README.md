@@ -1,7 +1,5 @@
 # Network Threat Detection Lab
 
-# Network Threat Detection Lab
-
 ## Overview
 
 A hands-on network security engineering project focused on TCP packet analysis, Linux network troubleshooting, and behavioral detection design.
@@ -24,8 +22,24 @@ Investigated successful TCP connections, refused connections, sequence numbers a
 
 [Investigation 001 — TCP Analysis](reports/120526.md)
 
-![TCP Three-Way Handshake](../docs/images/tcp-handshake.png)
-![TCP Connection Refusal](../docs/images/connection-refused.png)
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="./assets/images/tcp-handshake.png"
+           alt="TCP Three-Way Handshake"
+           width="100%">
+      <br>
+      <b>Successful TCP Connection</b>
+    </td>
+    <td align="center" width="50%">
+      <img src="./assets/images/connection-refused.png"
+           alt="TCP Connection Refusal"
+           width="100%">
+      <br>
+      <b>TCP Connection Refusal</b>
+    </td>
+  </tr>
+</table>
 
 ### 002 — Controlled Port Probing
 Compared isolated connection refusal with sequential probing across TCP ports 8000–8014.

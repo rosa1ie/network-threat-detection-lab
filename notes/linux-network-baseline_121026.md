@@ -51,17 +51,42 @@ Routing Decision — Loopback Destination (ip route get 127.0.0.1)
 - Observed TCP flags: SYN followed by RST/ACK
 
 ## 5. Packet Capture Evidence
-- Capture interface: enp0s1
-- Capture filename & path: /security-lab1/pcaps/loopback_120926.pcap
-- Successful connection packet evidence: 
-03:34:50.228011 IP 127.0.0.1.50056 > 127.0.0.1.8000: Flags [S], seq 1711808466, win 65495, options [mss 65495,sackOK,TS val 941909099 ecr 0,nop,wscale 7], length 0
-03:34:50.228058 IP 127.0.0.1.8000 > 127.0.0.1.50056: Flags [S.], seq 3301758262, ack 1711808467, win 65483, options [mss 65495,sackOK,TS val 4028539745 ecr 941909099,nop,wscale 7], length 0
-03:34:50.228077 IP 127.0.0.1.50056 > 127.0.0.1.8000: Flags [.], ack 1, win 512, options [nop,nop,TS val 941909099 ecr 4028539745], length 0
-- Failed connection packet evidence: 
-03:34:51.636621 IP 127.0.0.1.46966 > 127.0.0.1.8001: Flags [S], seq 3209790514, win 65495, options [mss 65495,sackOK,TS val 3920094229 ecr 0,nop,wscale 7], length 0
-03:34:51.636637 IP 127.0.0.1.8001 > 127.0.0.1.46966: Flags [R.], seq 0, ack 3209790515, win 0, length 0
-- Client ephemeral port: 50056, 46966
-- RST source port: 8001
+
+| Property | Value |
+|---|---|
+| Capture interface | `enp0s1` (requires verification) |
+| Capture filename | `loopback_120926.pcap` |
+| Local capture directory | `~/security-lab1/pcaps/` |
+| Source IP | `127.0.0.1` |
+| Destination IP | `127.0.0.1` |
+
+### Successful Connection Packet Evidence
+
+| Timestamp | Src Port | Dst Port | Flags | Seq | Ack |
+|---|---:|---:|---|---:|---:|
+| 03:34:50.228011 | 50056 | 8000 | SYN | 1711808466 | — |
+| 03:34:50.228058 | 8000 | 50056 | SYN/ACK | 3301758262 | 1711808467 |
+| 03:34:50.228077 | 50056 | 8000 | ACK | — | 1 |
+
+**Result:** TCP three-way handshake completed successfully.
+
+### Failed Connection Packet Evidence
+
+| Timestamp | Src Port | Dst Port | Flags | Seq | Ack |
+|---|---:|---:|---|---:|---:|
+| 03:34:51.636621 | 46966 | 8001 | SYN | 3209790514 | — |
+| 03:34:51.636637 | 8001 | 46966 | RST/ACK | 0 | 3209790515 |
+
+**Result:** TCP connection refused.
+
+### Port Analysis
+
+| Property | Observed Value |
+|---|---|
+| Client ephemeral ports | 50056, 46966 |
+| Successful destination port | 8000 |
+| Refused destination port | 8001 |
+| RST source port | 8001 |
 
 ## 6. DNS & HTTPS Investigation
 - DNS resolver: Current DNS Server: 192.168.64.1

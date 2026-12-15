@@ -28,59 +28,65 @@ Compare an isolated TCP connection refusal with sequential multi-port probing an
 - Ports returning RST/ACK: 8001-8014
 
 ## 4. Packet Evidence
-- Initial SYN evidence: 
-03:00:54.812829 IP 127.0.0.1.56566 > 127.0.0.1.8001: Flags [S], seq 597501166, win 65495, options [mss 65495,sackOK,TS val 165967941 ecr 0,nop,wscale 7], length 0
-03:00:59.837568 IP 127.0.0.1.49076 > 127.0.0.1.8000: Flags [S], seq 4290452981, win 65495, options [mss 65495,sackOK,TS val 3917894161 ecr 0,nop,wscale 7], length 0
-03:00:59.853945 IP 127.0.0.1.56572 > 127.0.0.1.8001: Flags [S], seq 2778419187, win 65495, options [mss 65495,sackOK,TS val 1283782763 ecr 0,nop,wscale 7], length 0
-03:00:59.860662 IP 127.0.0.1.46022 > 127.0.0.1.8002: Flags [S], seq 2586855167, win 65495, options [mss 65495,sackOK,TS val 2101564717 ecr 0,nop,wscale 7], length 0
-03:00:59.865718 IP 127.0.0.1.46426 > 127.0.0.1.8003: Flags [S], seq 1189902446, win 65495, options [mss 65495,sackOK,TS val 3246991664 ecr 0,nop,wscale 7], length 0
-03:00:59.870270 IP 127.0.0.1.54330 > 127.0.0.1.8004: Flags [S], seq 908470397, win 65495, options [mss 65495,sackOK,TS val 3169991722 ecr 0,nop,wscale 7], length 0
-03:00:59.874445 IP 127.0.0.1.36884 > 127.0.0.1.8005: Flags [S], seq 3118826985, win 65495, options [mss 65495,sackOK,TS val 3856527552 ecr 0,nop,wscale 7], length 0
-03:00:59.878227 IP 127.0.0.1.55682 > 127.0.0.1.8006: Flags [S], seq 1340710663, win 65495, options [mss 65495,sackOK,TS val 1548708593 ecr 0,nop,wscale 7], length 0
-03:00:59.881804 IP 127.0.0.1.41640 > 127.0.0.1.8007: Flags [S], seq 3299691626, win 65495, options [mss 65495,sackOK,TS val 2538521367 ecr 0,nop,wscale 7], length 0
-03:00:59.887089 IP 127.0.0.1.39506 > 127.0.0.1.8008: Flags [S], seq 3932955033, win 65495, options [mss 65495,sackOK,TS val 3144793099 ecr 0,nop,wscale 7], length 0
-03:00:59.890285 IP 127.0.0.1.50446 > 127.0.0.1.8009: Flags [S], seq 3426385804, win 65495, options [mss 65495,sackOK,TS val 1367531636 ecr 0,nop,wscale 7], length 0
-03:00:59.893132 IP 127.0.0.1.33996 > 127.0.0.1.8010: Flags [S], seq 4268494174, win 65495, options [mss 65495,sackOK,TS val 73921514 ecr 0,nop,wscale 7], length 0
-03:00:59.895937 IP 127.0.0.1.34898 > 127.0.0.1.8011: Flags [S], seq 2038383820, win 65495, options [mss 65495,sackOK,TS val 864190961 ecr 0,nop,wscale 7], length 0
-03:00:59.898589 IP 127.0.0.1.50894 > 127.0.0.1.8012: Flags [S], seq 2502283523, win 65495, options [mss 65495,sackOK,TS val 2198168861 ecr 0,nop,wscale 7], length 0
-03:00:59.901071 IP 127.0.0.1.60720 > 127.0.0.1.8013: Flags [S], seq 4031536558, win 65495, options [mss 65495,sackOK,TS val 1147546219 ecr 0,nop,wscale 7], length 0
-03:00:59.903545 IP 127.0.0.1.34614 > 127.0.0.1.8014: Flags [S], seq 400352074, win 65495, options [mss 65495,sackOK,TS val 1458275951 ecr 0,nop,wscale 7], length 0
-- Successful TCP connection evidence: 
-03:00:59.837568 IP 127.0.0.1.49076 > 127.0.0.1.8000: Flags [S], seq 4290452981, win 65495, options [mss 65495,sackOK,TS val 3917894161 ecr 0,nop,wscale 7], length 0
-03:00:59.837613 IP 127.0.0.1.8000 > 127.0.0.1.49076: Flags [S.], seq 3438570529, ack 4290452982, win 65483, options [mss 65495,sackOK,TS val 3594675522 ecr 3917894161,nop,wscale 7], length 0
-03:00:59.837638 IP 127.0.0.1.49076 > 127.0.0.1.8000: Flags [.], ack 1, win 512, options [nop,nop,TS val 3917894161 ecr 3594675522], length 0
-- Connection refusal evidence: 
-03:00:59.853945 IP 127.0.0.1.56572 > 127.0.0.1.8001: Flags [S], seq 2778419187, win 65495, options [mss 65495,sackOK,TS val 1283782763 ecr 0,nop,wscale 7], length 0
-03:00:59.853962 IP 127.0.0.1.8001 > 127.0.0.1.56572: Flags [R.], seq 0, ack 2778419188, win 0, length 0
-03:00:59.860662 IP 127.0.0.1.46022 > 127.0.0.1.8002: Flags [S], seq 2586855167, win 65495, options [mss 65495,sackOK,TS val 2101564717 ecr 0,nop,wscale 7], length 0
-03:00:59.860673 IP 127.0.0.1.8002 > 127.0.0.1.46022: Flags [R.], seq 0, ack 2586855168, win 0, length 0
-03:00:59.865718 IP 127.0.0.1.46426 > 127.0.0.1.8003: Flags [S], seq 1189902446, win 65495, options [mss 65495,sackOK,TS val 3246991664 ecr 0,nop,wscale 7], length 0
-03:00:59.865720 IP 127.0.0.1.8003 > 127.0.0.1.46426: Flags [R.], seq 0, ack 1189902447, win 0, length 0
-03:00:59.870270 IP 127.0.0.1.54330 > 127.0.0.1.8004: Flags [S], seq 908470397, win 65495, options [mss 65495,sackOK,TS val 3169991722 ecr 0,nop,wscale 7], length 0
-03:00:59.870273 IP 127.0.0.1.8004 > 127.0.0.1.54330: Flags [R.], seq 0, ack 908470398, win 0, length 0
-03:00:59.874445 IP 127.0.0.1.36884 > 127.0.0.1.8005: Flags [S], seq 3118826985, win 65495, options [mss 65495,sackOK,TS val 3856527552 ecr 0,nop,wscale 7], length 0
-03:00:59.874458 IP 127.0.0.1.8005 > 127.0.0.1.36884: Flags [R.], seq 0, ack 3118826986, win 0, length 0
-03:00:59.878227 IP 127.0.0.1.55682 > 127.0.0.1.8006: Flags [S], seq 1340710663, win 65495, options [mss 65495,sackOK,TS val 1548708593 ecr 0,nop,wscale 7], length 0
-03:00:59.878229 IP 127.0.0.1.8006 > 127.0.0.1.55682: Flags [R.], seq 0, ack 1340710664, win 0, length 0
-03:00:59.881804 IP 127.0.0.1.41640 > 127.0.0.1.8007: Flags [S], seq 3299691626, win 65495, options [mss 65495,sackOK,TS val 2538521367 ecr 0,nop,wscale 7], length 0
-03:00:59.881808 IP 127.0.0.1.8007 > 127.0.0.1.41640: Flags [R.], seq 0, ack 3299691627, win 0, length 0
-03:00:59.887089 IP 127.0.0.1.39506 > 127.0.0.1.8008: Flags [S], seq 3932955033, win 65495, options [mss 65495,sackOK,TS val 3144793099 ecr 0,nop,wscale 7], length 0
-03:00:59.887093 IP 127.0.0.1.8008 > 127.0.0.1.39506: Flags [R.], seq 0, ack 3932955034, win 0, length 0
-03:00:59.890285 IP 127.0.0.1.50446 > 127.0.0.1.8009: Flags [S], seq 3426385804, win 65495, options [mss 65495,sackOK,TS val 1367531636 ecr 0,nop,wscale 7], length 0
-03:00:59.890286 IP 127.0.0.1.8009 > 127.0.0.1.50446: Flags [R.], seq 0, ack 3426385805, win 0, length 0
-03:00:59.893132 IP 127.0.0.1.33996 > 127.0.0.1.8010: Flags [S], seq 4268494174, win 65495, options [mss 65495,sackOK,TS val 73921514 ecr 0,nop,wscale 7], length 0
-03:00:59.893133 IP 127.0.0.1.8010 > 127.0.0.1.33996: Flags [R.], seq 0, ack 4268494175, win 0, length 0
-03:00:59.895937 IP 127.0.0.1.34898 > 127.0.0.1.8011: Flags [S], seq 2038383820, win 65495, options [mss 65495,sackOK,TS val 864190961 ecr 0,nop,wscale 7], length 0
-03:00:59.895938 IP 127.0.0.1.8011 > 127.0.0.1.34898: Flags [R.], seq 0, ack 2038383821, win 0, length 0
-03:00:59.898589 IP 127.0.0.1.50894 > 127.0.0.1.8012: Flags [S], seq 2502283523, win 65495, options [mss 65495,sackOK,TS val 2198168861 ecr 0,nop,wscale 7], length 0
-03:00:59.898593 IP 127.0.0.1.8012 > 127.0.0.1.50894: Flags [R.], seq 0, ack 2502283524, win 0, length 0
-03:00:59.901071 IP 127.0.0.1.60720 > 127.0.0.1.8013: Flags [S], seq 4031536558, win 65495, options [mss 65495,sackOK,TS val 1147546219 ecr 0,nop,wscale 7], length 0
-03:00:59.901072 IP 127.0.0.1.8013 > 127.0.0.1.60720: Flags [R.], seq 0, ack 4031536559, win 0, length 0
-03:00:59.903545 IP 127.0.0.1.34614 > 127.0.0.1.8014: Flags [S], seq 400352074, win 65495, options [mss 65495,sackOK,TS val 1458275951 ecr 0,nop,wscale 7], length 0
-03:00:59.903548 IP 127.0.0.1.8014 > 127.0.0.1.34614: Flags [R.], seq 0, ack 400352075, win 0, length 0
-- Source/destination port patterns: 
-Source port (host) uses ephemeral port for each connection to destination ports 8000-8014.
-- Relevant packet timestamps: 
+
+- Source IP: `127.0.0.1`
+- Destination IP: `127.0.0.1`
+
+### Initial SYN Evidence
+
+| # | Timestamp | Src Port | Dst Port | Flags | Seq |
+|---:|---|---:|---:|---|---:|
+| 1 | 03:00:54.812829 | 56566 | 8001 | SYN | 597501166 |
+| 2 | 03:00:59.837568 | 49076 | 8000 | SYN | 4290452981 |
+| 3 | 03:00:59.853945 | 56572 | 8001 | SYN | 2778419187 |
+| 4 | 03:00:59.860662 | 46022 | 8002 | SYN | 2586855167 |
+| 5 | 03:00:59.865718 | 46426 | 8003 | SYN | 1189902446 |
+| 6 | 03:00:59.870270 | 54330 | 8004 | SYN | 908470397 |
+| 7 | 03:00:59.874445 | 36884 | 8005 | SYN | 3118826985 |
+| 8 | 03:00:59.878227 | 55682 | 8006 | SYN | 1340710663 |
+| 9 | 03:00:59.881804 | 41640 | 8007 | SYN | 3299691626 |
+| 10 | 03:00:59.887089 | 39506 | 8008 | SYN | 3932955033 |
+| 11 | 03:00:59.890285 | 50446 | 8009 | SYN | 3426385804 |
+| 12 | 03:00:59.893132 | 33996 | 8010 | SYN | 4268494174 |
+| 13 | 03:00:59.895937 | 34898 | 8011 | SYN | 2038383820 |
+| 14 | 03:00:59.898589 | 50894 | 8012 | SYN | 2502283523 |
+| 15 | 03:00:59.901071 | 60720 | 8013 | SYN | 4031536558 |
+| 16 | 03:00:59.903545 | 34614 | 8014 | SYN | 400352074 |
+
+### Successful TCP Connection Evidence
+
+| Timestamp | Src Port | Dst Port | Flags | Seq | Ack |
+|---|---:|---:|---|---:|---:|
+| 03:00:59.837568 | 49076 | 8000 | SYN | 4290452981 | — |
+| 03:00:59.837613 | 8000 | 49076 | SYN/ACK | 3438570529 | 4290452982 |
+| 03:00:59.837638 | 49076 | 8000 | ACK | — | 1 |
+
+**Result:** TCP three-way handshake completed successfully on port 8000.
+
+### Connection Refusal Evidence
+
+Each row represents a SYN request followed by its corresponding RST/ACK response.
+
+| Client Port | Target Port | SYN Timestamp | RST/ACK Timestamp | SYN Seq | RST Ack |
+|---:|---:|---|---|---:|---:|
+| 56572 | 8001 | 03:00:59.853945 | 03:00:59.853962 | 2778419187 | 2778419188 |
+| 46022 | 8002 | 03:00:59.860662 | 03:00:59.860673 | 2586855167 | 2586855168 |
+| 46426 | 8003 | 03:00:59.865718 | 03:00:59.865720 | 1189902446 | 1189902447 |
+| 54330 | 8004 | 03:00:59.870270 | 03:00:59.870273 | 908470397 | 908470398 |
+| 36884 | 8005 | 03:00:59.874445 | 03:00:59.874458 | 3118826985 | 3118826986 |
+| 55682 | 8006 | 03:00:59.878227 | 03:00:59.878229 | 1340710663 | 1340710664 |
+| 41640 | 8007 | 03:00:59.881804 | 03:00:59.881808 | 3299691626 | 3299691627 |
+| 39506 | 8008 | 03:00:59.887089 | 03:00:59.887093 | 3932955033 | 3932955034 |
+| 50446 | 8009 | 03:00:59.890285 | 03:00:59.890286 | 3426385804 | 3426385805 |
+| 33996 | 8010 | 03:00:59.893132 | 03:00:59.893133 | 4268494174 | 4268494175 |
+| 34898 | 8011 | 03:00:59.895937 | 03:00:59.895938 | 2038383820 | 2038383821 |
+| 50894 | 8012 | 03:00:59.898589 | 03:00:59.898593 | 2502283523 | 2502283524 |
+| 60720 | 8013 | 03:00:59.901071 | 03:00:59.901072 | 4031536558 | 4031536559 |
+| 34614 | 8014 | 03:00:59.903545 | 03:00:59.903548 | 400352074 | 400352075 |
+
+All RST/ACK packets have a sequence number of `0`.
+
+**Result:** TCP connection attempts to ports 8001–8014 were refused.
 
 ## 5. Behavioral Analysis
 

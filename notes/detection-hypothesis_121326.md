@@ -41,13 +41,14 @@ Sequential sweep: 8000–8014, Alert
 - Detection result: Alert - threshold satisfied by manual evaluation.
 
 ## 7. Validation Matrix
-| Test | Expected | Actual / Evaluated | Pass/Fail |
+| Test | Expected | Observed / Evaluated | Status |
 |---|---|---|---|
-| Isolated refusal | No alert | | |
-| Sequential sweep | Alert | | |
-| 15 attempts to same port | No alert | | |
-| 9 unique ports | No alert | | |
-| Slow 15-port scan | No alert | | |
+| Isolated refusal | No alert | 1 distinct port | Manual pass |
+| Sequential sweep | Alert | 15 distinct ports | Manual pass |
+| 15 attempts to same port | No alert | Not tested | Pending |
+| 9 unique ports within 60s | No alert | Not tested | Pending |
+| 10 unique ports within 60s | Alert | Not tested | Pending |
+| Slow 15-port scan | No alert* | Not tested | Pending |
 
 ## 8. False Positive Analysis
 - Authorized vulnerability scanners: Benign activity can trigger. Improvement: Scanner inventory, approval correlation
