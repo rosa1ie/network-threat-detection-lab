@@ -18,23 +18,19 @@ A hands-on network security engineering project focused on TCP packet analysis, 
 ## Investigations
 
 ### 001 — TCP Connection Analysis
-Investigated successful TCP connections, refused connections, sequence numbers and HTTP behavior.
+Host-level socket inspection should be performed separately for TCP/8000 and TCP/8001. A listening socket on port 8000 supports the successful connection observation, while the absence of a listener on port 8001 would support the connection-refusal hypothesis. Socket-state observations must also be associated with the time at which the commands were executed.
 
 [Investigation 001 — TCP Analysis](reports/120526.md)
 
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="./assets/images/tcp-handshake.png"
-           alt="TCP Three-Way Handshake"
-           width="100%">
+      <img src="./docs/images/tcp-handshake.png">
       <br>
       <b>Successful TCP Connection</b>
     </td>
     <td align="center" width="50%">
-      <img src="./assets/images/connection-refused.png"
-           alt="TCP Connection Refusal"
-           width="100%">
+      <img src="./docs/images/connection-refused.png">
       <br>
       <b>TCP Connection Refusal</b>
     </td>
@@ -57,6 +53,32 @@ Detect potential network service discovery when a single source attempts connect
 ## Linux Network Troubleshooting
 
 [Linux Network Baseline](notes/linux-network-baseline_121026.md)
+
+## Reproduction
+
+This project uses a controlled Ubuntu Linux loopback environment.
+
+### 1. Start a local HTTP server
+
+python3 -m http.server 8000 --bind 127.0.0.1
+
+### 2. Capture local TCP traffic
+
+sudo tcpdump -i lo -nn -s 0 \
+  -w local-probing.pcap \
+  'tcp and portrange 8000-8014'
+
+### 3. Generate controlled connection attempts
+
+for port in $(seq 8000 8014); do
+  curl --noproxy '*' -s --max-time 2 \
+    "http://127.0.0.1:$port/" > /dev/null
+done
+
+### 4. Analyze the capture
+
+tcpdump -nn -r local-probing.pcap \
+  'tcp[13] & 0x12 == 0x02'
 
 ## Limitations
 

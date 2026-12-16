@@ -13,19 +13,21 @@ Compare an isolated TCP connection refusal with sequential multi-port probing an
 - Traffic generator: curl
 
 ## 3. Test Scenarios
+
 ### Experiment A — Isolated Connection Failure
-- Target port: 8001
-- Number of attempts: 2
-- Observed TCP flags: [SYN] [RST, ACK]
-- Connection result: Connection refused.
+- Number of connection attempts: 1
+- Target port: TCP/8001
+- Observed response: RST/ACK
 
 ### Experiment B — Sequential Port Probing
-- Target port range: 8000–8014
-- Number of attempts: 16
-- Number of unique destination ports: 15
+- Number of connection attempts: 15
+- Unique destination ports: 15
+- Target ports: TCP/8000–8014
 - Sweep duration: 65.977 ms
-- Open/listening ports observed: 8000
-- Ports returning RST/ACK: 8001-8014
+
+### Combined Capture
+- Total initial SYN packets: 16
+- Total unique destination ports: 15
 
 ## 4. Packet Evidence
 

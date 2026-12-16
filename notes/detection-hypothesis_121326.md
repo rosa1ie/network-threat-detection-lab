@@ -27,12 +27,9 @@ A single source attempting connections to 10 or more distinct TCP destination po
 
 ## 6. Observed Evidence
 ### Baseline
-- Connection attempts: 
-Isolated refusal: 8001, No alert
-Optional normal HTTP check: 8000, No alert
-Sequential sweep: 8000–8014, Alert
-- Unique destination ports: 8000, 8001
-- Detection result: No alert
+- Isolated refusal: 1 unique port (8001), manual no-alert evaluation
+- Successful HTTP control: 1 unique port (8000), manual no-alert evaluation
+- Sequential sweep: 15 unique ports (8000–8014), manual expected alert
 
 ### Sequential Sweep
 - Connection attempts: successful connection on 8000, connection refused on 8001-8014
